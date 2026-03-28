@@ -1,0 +1,15 @@
+date,event_name,event_type,region,severity
+2024-03-19,Shock Event 01,supply,europe,82.0
+2024-03-20,Shock Event 02,military,global,56.0
+2024-03-26,Shock Event 03,diplomacy,global,63.0
+2024-06-06,Shock Event 04,diplomacy,europe,85.0
+2024-11-08,Shock Event 05,military,asia,69.0
+2024-11-12,Shock Event 06,sanctions,global,74.0
+2025-01-15,Shock Event 07,sanctions,asia,92.0
+2025-04-07,Shock Event 08,diplomacy,asia,72.0
+2025-05-09,Shock Event 09,sanctions,europe,38.0
+2025-06-10,Shock Event 10,military,middle-east,59.0
+2025-06-25,Shock Event 11,supply,middle-east,35.0
+2025-06-30,Shock Event 12,supply,europe,89.0
+2025-08-26,Shock Event 13,sanctions,europe,92.0
+2025-11-21,Shock Event 14,sanctions,global,88.0

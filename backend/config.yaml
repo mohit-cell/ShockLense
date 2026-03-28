@@ -1,0 +1,36 @@
+api:
+  app_name: Event Impact Explorer API
+  host: 0.0.0.0
+  port: 8000
+  cors_origins:
+    - "*"
+
+database:
+  host: datathon.crywks6qgzov.us-east-2.rds.amazonaws.com
+  port: 5432
+  database: postgres
+  user: postgres
+  password_env: IMPACT_DB_PASSWORD
+  sslmode: require
+  schema: public
+  connect_timeout: 10
+  tables:
+    company_table: company_prices
+    sector_table: sector_prices
+    macro_table: macro_indicators
+    event_table: market_events
+    ingestion_runs_table: data_ingestion_runs
+    market_refresh_runs_table: market_refresh_runs
+    company_market_snapshots_table: company_market_snapshots
+    sector_market_snapshots_table: sector_market_snapshots
+    macro_market_snapshots_table: macro_market_snapshots
+    company_market_snapshot_current_table: company_market_snapshot_current
+    sector_market_snapshot_current_table: sector_market_snapshot_current
+    macro_market_snapshot_current_table: macro_market_snapshot_current
+    training_runs_table: ml_training_runs
+    company_predictions_table: company_predictions_current
+    sector_predictions_table: sector_predictions_current
+    latest_snapshot_table: latest_company_snapshot
+    company_clusters_table: company_clusters_current
+    feature_importance_table: feature_importance_current
+    model_registry_table: ml_model_registry_current

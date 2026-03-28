@@ -1,0 +1,36 @@
+data_source:
+  type: csv
+  csv:
+    company_csv: data/raw/company.csv
+    sector_csv: data/raw/sector.csv
+    macro_csv: data/raw/macro.csv
+    event_csv: data/raw/event.csv
+
+ingestion:
+  enabled: false
+
+market_refresh:
+  enabled: false
+
+features:
+  return_windows: [1, 3, 7]
+  volatility_windows: [7, 30]
+  moving_average_windows: [7, 30]
+  correlation_window: 30
+  beta_window: 30
+  target_horizon: 3
+  min_history: 35
+
+split:
+  train_fraction: 0.7
+  validation_fraction: 0.15
+
+model:
+  alpha: 1.0
+
+cluster:
+  n_clusters: 4
+  max_iter: 60
+
+artifacts_dir: artifacts/model_local_csv
+seed: 42

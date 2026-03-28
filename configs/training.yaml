@@ -1,0 +1,136 @@
+data_source:
+  type: postgres
+  postgres:
+    host: datathon.crywks6qgzov.us-east-2.rds.amazonaws.com
+    port: 5432
+    database: postgres
+    user: postgres
+    password_env: IMPACT_DB_PASSWORD
+    sslmode: require
+    schema: public
+    tables:
+      company_table: company_prices
+      sector_table: sector_prices
+      macro_table: macro_indicators
+      event_table: market_events
+      ingestion_runs_table: data_ingestion_runs
+      market_refresh_runs_table: market_refresh_runs
+      company_market_snapshots_table: company_market_snapshots
+      sector_market_snapshots_table: sector_market_snapshots
+      macro_market_snapshots_table: macro_market_snapshots
+      company_market_snapshot_current_table: company_market_snapshot_current
+      sector_market_snapshot_current_table: sector_market_snapshot_current
+      macro_market_snapshot_current_table: macro_market_snapshot_current
+      training_runs_table: ml_training_runs
+      company_predictions_table: company_predictions_current
+      sector_predictions_table: sector_predictions_current
+      latest_snapshot_table: latest_company_snapshot
+      company_clusters_table: company_clusters_current
+      feature_importance_table: feature_importance_current
+      model_registry_table: ml_model_registry_current
+
+ingestion:
+  enabled: true
+  market_api:
+    provider: alpha_vantage
+    api_key_env: ALPHA_VANTAGE_API_KEY
+    base_url: https://www.alphavantage.co/query
+    function: TIME_SERIES_DAILY
+    quote_function: GLOBAL_QUOTE
+    outputsize: compact
+    rate_limit_seconds: 15.0
+    request_timeout_seconds: 30
+  macro_api:
+    provider: fred
+    api_key_env: FRED_API_KEY
+    base_url: https://api.stlouisfed.org/fred/series/observations
+    request_timeout_seconds: 30
+    lookback_days: 400
+    series:
+      oil: DCOILBRENTEU
+      cpi: CPIAUCSL
+      fed_rate: FEDFUNDS
+      sp500: SP500
+  event_seed_csv: data/raw/event.csv
+  universe:
+    sectors:
+      - name: Energy
+        etf: XLE
+        companies:
+          - ticker: XOM
+            company: Exxon Mobil
+          - ticker: CVX
+            company: Chevron
+          - ticker: SLB
+            company: Schlumberger
+      - name: Financials
+        etf: XLF
+        companies:
+          - ticker: JPM
+            company: JPMorgan Chase
+          - ticker: GS
+            company: Goldman Sachs
+          - ticker: BAC
+            company: Bank of America
+      - name: Health Care
+        etf: XLV
+        companies:
+          - ticker: UNH
+            company: UnitedHealth
+          - ticker: JNJ
+            company: Johnson & Johnson
+          - ticker: PFE
+            company: Pfizer
+      - name: Industrials
+        etf: XLI
+        companies:
+          - ticker: LMT
+            company: Lockheed Martin
+          - ticker: RTX
+            company: RTX
+          - ticker: CAT
+            company: Caterpillar
+      - name: Technology
+        etf: XLK
+        companies:
+          - ticker: AAPL
+            company: Apple
+          - ticker: MSFT
+            company: Microsoft
+          - ticker: NVDA
+            company: NVIDIA
+
+market_refresh:
+  enabled: true
+  interval_hours: 1
+  minute_offset: 5
+
+features:
+  return_windows: [1, 3, 7]
+  volatility_windows: [7, 30]
+  moving_average_windows: [7, 30]
+  correlation_window: 30
+  beta_window: 30
+  target_horizon: 3
+  min_history: 35
+
+split:
+  train_fraction: 0.7
+  validation_fraction: 0.15
+
+model:
+  alpha: 1.0
+
+cluster:
+  n_clusters: 4
+  max_iter: 60
+
+schedule:
+  enabled: true
+  timezone: America/New_York
+  daily_hour: 18
+  daily_minute: 0
+  run_ingestion_before_training: true
+
+artifacts_dir: artifacts/model_postgres
+seed: 42

@@ -1,0 +1,82 @@
+{
+  "metrics": {
+    "train": {
+      "mae": 0.007703211545267181,
+      "rmse": 0.009579367318739346,
+      "r2": 0.06714466220426851
+    },
+    "validation": {
+      "mae": 0.12444250426489756,
+      "rmse": 0.6833424275444377,
+      "r2": -0.14354936299154186
+    },
+    "test": {
+      "mae": 0.40457258289760806,
+      "rmse": 0.8699947461502778,
+      "r2": -1.5618632015345275
+    }
+  },
+  "rows": {
+    "train": 5760,
+    "validation": 1230,
+    "test": 1245
+  },
+  "feature_columns": [
+    "company_return_1d",
+    "company_return_3d",
+    "company_return_7d",
+    "abs_company_return_1d",
+    "abs_company_return_3d",
+    "abs_company_return_7d",
+    "company_volatility_7d",
+    "company_volatility_30d",
+    "company_ma_gap_7d",
+    "company_ma_gap_30d",
+    "sector_return_1d",
+    "sector_return_3d",
+    "sector_return_7d",
+    "abs_sector_return_1d",
+    "abs_sector_return_3d",
+    "abs_sector_return_7d",
+    "sector_volatility_7d",
+    "sector_volatility_30d",
+    "sector_ma_gap_7d",
+    "sector_ma_gap_30d",
+    "excess_return_vs_sector_1d",
+    "excess_return_vs_sector_3d",
+    "excess_return_vs_sector_7d",
+    "abs_excess_return_vs_sector_1d",
+    "abs_excess_return_vs_sector_3d",
+    "abs_excess_return_vs_sector_7d",
+    "excess_return_vs_sp500_1d",
+    "excess_return_vs_sp500_7d",
+    "abs_excess_return_vs_sp500_1d",
+    "abs_excess_return_vs_sp500_7d",
+    "oil_return_1d",
+    "oil_return_7d",
+    "abs_oil_return_1d",
+    "abs_oil_return_7d",
+    "sp500_return_1d",
+    "sp500_return_7d",
+    "abs_sp500_return_1d",
+    "abs_sp500_return_7d",
+    "fed_rate_change_1d",
+    "fed_rate_change_7d",
+    "cpi_change_30d",
+    "corr_with_oil_30d",
+    "corr_with_sp500_30d",
+    "corr_with_sector_30d",
+    "beta_to_sector_30d",
+    "beta_to_sp500_30d",
+    "event_count_7d",
+    "event_severity_7d",
+    "days_since_last_event",
+    "event_severity_decay",
+    "sector_Energy",
+    "sector_Financials",
+    "sector_Health Care",
+    "sector_Industrials",
+    "sector_Technology"
+  ],
+  "target_column": "target_abs_abnormal_return_3d"
+}
